@@ -1,0 +1,57 @@
+@import "tailwindcss";
+@plugin './hero.ts';
+/* fuentes de contenido (tu código) */
+@source "./**/*.{ts,tsx,js,jsx}";
+/* hero ui theme desde node_modules (ruta relativa al CSS) */
+@source "../node_modules/@heroui/theme/dist/**/*.{js,ts,jsx,tsx}";
+@custom-variant dark (&:is(.dark *));
+
+[data-slot="label"] {
+  @apply text-medium m-0 p-0 font-medium !text-white;
+}
+
+@theme {
+  --color-primary-violet-50: #f6f3fb;
+  --color-primary-violet-100: #ece6f7;
+  --color-primary-violet-200: #d6c5ee;
+  --color-primary-violet-300: #b192e0;
+  --color-primary-violet-400: #8d5ed0;
+  --color-primary-violet-500: #7539c2;
+  --color-primary-violet-600: #6325a9; /* base */
+  --color-primary-violet-700: #541f90;
+  --color-primary-violet-800: #441973;
+  --color-primary-violet-900: #351457;
+  --color-primary-violet-950: #1e0b30;
+}
+
+.link-primary {
+  @apply text-primary-violet-400 hover:text-primary-violet-600 font-semibold transition-all duration-500;
+}
+
+.heroui-input [data-slot="helper-wrapper"] {
+  min-height: 20px; /* ~min-h-5 */
+  font-size: 30px;
+}
+[data-slot="label"] {
+
+  font-size: 20px;
+}
+
+.heroui-input [data-slot="input-wrapper"] {
+  border-width: 2px; /* fija layout */
+}
+
+.heroui-input [data-slot="input-wrapper"][data-invalid="true"] {
+  border-color: #ef4444; /* danger */
+  background-color: rgb(239 68 68 / 0.08); /* leve */
+}
+
+[data-sonner-toast],
+[data-sonner-toast] > div {
+  background-color: transparent !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  color: white !important;
+}
+.toast-custom {
+  @apply border border-white/20 bg-transparent text-white;
+}
