@@ -19,13 +19,13 @@ type ColumnKey = "name" | "price" | "description" | "actions";
 export default function ProductTable() {
   const {
     items,
-    meta,
     selectedKeys,
     setSelectedKeys,
     sortDescriptor,
     setSortDescriptor,
-    setPage,
     onRowsPerPageChange,
+    handleDeleteProduct,
+    openEditModal,
   } = useProductHook();
 
   const renderCell = (product: Product, columnKey: ColumnKey) => {
@@ -62,10 +62,11 @@ export default function ProductTable() {
               <DropdownMenu
                 onAction={(key) => {
                   if (key === "edit") {
+                    openEditModal(product);
                     console.log("Editar", product.id);
                   }
                   if (key === "delete") {
-                    console.log("Eliminar", product.id);
+                    handleDeleteProduct(product.id);
                   }
                 }}
               >
@@ -85,17 +86,16 @@ export default function ProductTable() {
         return (product as any)[columnKey];
     }
   };
-
+  const columns: { name: string; uid: ColumnKey; sortable?: boolean }[] = [
+    { name: "Nombre", uid: "name", sortable: true },
+    { name: "Descripción", uid: "description", sortable: true },
+    { name: "Precio", uid: "price", sortable: true },
+    { name: "Acciones", uid: "actions" },
+  ];
   return (
     <CustomTable<Product, ColumnKey>
-      selectionMode="multiple"
       items={items}
-      columns={[
-        { name: "Nombre", uid: "name", sortable: true },
-        { name: "Descripción", uid: "description", sortable: true },
-        { name: "Precio", uid: "price", sortable: true },
-        { name: "Acciones", uid: "actions" },
-      ]}
+      columns={columns}
       renderCell={(item, columnKey) => renderCell(item, columnKey as ColumnKey)}
       getRowKey={(item) => item.id}
       selectedKeys={
@@ -107,11 +107,6 @@ export default function ProductTable() {
       }
       sortDescriptor={sortDescriptor}
       onRowsPerPageChange={onRowsPerPageChange}
-      // page={meta.page}
-      // total={meta.totalPages}
-      // setPage={(value) =>
-      //   setPage(typeof value === "function" ? value(0) : value)
-      // }
       onSelectionChange={setSelectedKeys}
       onSortChange={setSortDescriptor}
     />

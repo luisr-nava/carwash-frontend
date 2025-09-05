@@ -1,48 +1,54 @@
 import { Pagination, Select, SelectItem } from "@heroui/react";
+import { productsStore } from "../../store/index.store";
 
 export default function BottomContent() {
+  const { page, setPage, total, rowsPerPage, setRowsPerPage } = productsStore();
+
+  const handleRowsPerPageSelection = (keys: "all" | Set<React.Key>) => {
+    const value = String(Array.from(keys)[0] ?? "");
+    if (!value) return;
+
+    const n = Number(value);
+    if (n === rowsPerPage) return;
+    setRowsPerPage(n);
+    setPage(1);
+  };
   return (
     <div>
       <div className="flex w-full">
-        <div className="grid w-1/2 justify-end">
-          <Pagination
-            isCompact
-            showControls
-            showShadow
-            color="default"
-            classNames={{
-              item: "cursor-pointer",
-              next: "cursor-pointer",
-              prev: "cursor-pointer",
-            }}
-            page={page}
-            total={pages}
-            onChange={setPage}
-          />
-        </div>
-        <div className="grid w-1/2 justify-end">
-          <Select
-            onChange={onRowsPerPageChange}
-            className="w-20"
-            disableSelectorIconRotation
-            defaultSelectedKeys={["5"]}
-            color="default"
-            classNames={{
-              popoverContent: "bg-neutral-900 text-neutral-100 ",
-              listbox: "bg-transparent",
-            }}
-          >
-            <SelectItem key="5" color="default">
-              5
-            </SelectItem>
-            <SelectItem key="10" color="default">
-              10
-            </SelectItem>
-            <SelectItem key="15" color="default">
-              15
-            </SelectItem>
-          </Select>
-        </div>
+        <Pagination
+          isCompact
+          showControls
+          showShadow
+          color="default"
+          className="mx-auto content-center"
+          classNames={{
+            item: "cursor-pointer",
+            next: "cursor-pointer",
+            prev: "cursor-pointer",
+          }}
+          page={page}
+          total={total}
+          onChange={setPage}
+        />
+        <Select
+          aria-label="Filas por página"
+          className="absolute right-10 w-20"
+          disableSelectorIconRotation
+          selectedKeys={[String(rowsPerPage)]}
+          onSelectionChange={handleRowsPerPageSelection}
+          selectionMode="single"
+          disallowEmptySelection
+          color="default"
+          classNames={{
+            popoverContent: "bg-neutral-900 text-neutral-100",
+            listbox: "bg-transparent",
+          }}
+        >
+          <SelectItem key="5">5</SelectItem>
+          <SelectItem key="10">10</SelectItem>
+          <SelectItem key="15">15</SelectItem>
+        </Select>
       </div>
     </div>
   );

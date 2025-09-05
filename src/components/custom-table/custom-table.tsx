@@ -5,9 +5,6 @@ import {
   TableBody,
   TableRow,
   TableCell,
-  Pagination,
-  Select,
-  SelectItem,
 } from "@heroui/react";
 import type { ReactNode } from "react";
 import type { Key } from "@react-types/shared";
@@ -32,11 +29,6 @@ type ExtraProps<T extends object, CK extends string> = {
   items: ReadonlyArray<T>;
   renderCell: (item: T, columnKey: CK) => ReactNode;
   getRowKey: (item: T) => Key;
-
-  // paginación que controlás vos
-  // page: number;
-  // total: number;
-  // setPage: React.Dispatch<React.SetStateAction<number>>;
   onRowsPerPageChange: (e: React.ChangeEvent<HTMLSelectElement>) => void;
 
   emptyContent?: ReactNode;
@@ -52,9 +44,6 @@ export default function CustomTable<T extends object, CK extends string>({
   items,
   renderCell,
   getRowKey,
-  // page,
-  // total: pages,
-  // setPage,
   onRowsPerPageChange,
   emptyContent = "No items found",
   color = "default",
@@ -66,50 +55,8 @@ export default function CustomTable<T extends object, CK extends string>({
       isHeaderSticky
       aria-label="Tabla de Productos"
       topContentPlacement="outside"
-      // bottomContent={
-      //   <div className="flex w-full">
-      //     <div className="grid w-1/2 justify-end">
-      //       <Pagination
-      //         isCompact
-      //         showControls
-      //         showShadow
-      //         color="default"
-      //         classNames={{
-      //           item: "cursor-pointer",
-      //           next: "cursor-pointer",
-      //           prev: "cursor-pointer",
-      //         }}
-      //         page={page}
-      //         total={pages}
-      //         onChange={setPage}
-      //       />
-      //     </div>
-      //     <div className="grid w-1/2 justify-end">
-      //       <Select
-      //         onChange={onRowsPerPageChange}
-      //         className="w-20"
-      //         disableSelectorIconRotation
-      //         defaultSelectedKeys={["5"]}
-      //         color="default"
-      //         classNames={{
-      //           popoverContent: "bg-neutral-900 text-neutral-100 ",
-      //           listbox: "bg-transparent",
-      //         }}
-      //       >
-      //         <SelectItem key="5" color="default">
-      //           5
-      //         </SelectItem>
-      //         <SelectItem key="10" color="default">
-      //           10
-      //         </SelectItem>
-      //         <SelectItem key="15" color="default">
-      //           15
-      //         </SelectItem>
-      //       </Select>
-      //     </div>
-      //   </div>
-      // }
       bottomContentPlacement="outside"
+      total={100}
       color={color}
     >
       <TableHeader columns={Array.from(columns)}>

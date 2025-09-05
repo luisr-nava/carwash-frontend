@@ -1,7 +1,9 @@
 import type { SortDescriptor } from "@heroui/react";
+import type { Product } from "../../interfaces";
 
 export type RowKey = React.Key;
 export type SelectionKeys = "all" | Set<RowKey>;
+type ModalType = "create" | "update";
 
 export interface ProductsEntity {
   search: string;
@@ -12,7 +14,11 @@ export interface ProductsEntity {
   selectedKeys: SelectionKeys;
   sortDescriptor: SortDescriptor;
   openModal: boolean;
+  total: number;
+  modalType: ModalType;
+  editingProduct: Product | null;
 
+  setTotal: (t: number) => void;
   setSearch: (v: string) => void;
   clearSearch: () => void;
   setRowsPerPage: (n: number) => void;
@@ -23,4 +29,7 @@ export interface ProductsEntity {
   setSortDescriptor: (sd: SortDescriptor) => void;
   onClear: () => void;
   setOpenModal: (open: boolean) => void;
+  openCreateModal: () => void;
+  openEditModal: (product: Product) => void;
+  closeModal: () => void;
 }

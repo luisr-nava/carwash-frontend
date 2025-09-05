@@ -5,7 +5,7 @@ export interface Product {
   shop: ShopMini;
   name: string;
   description: string;
-  price: string;
+  price: number;
   createdAt: string;
   updatedAt: string;
   shop_id: string;
@@ -30,3 +30,9 @@ export interface ParamsProduct {
   dateFrom?: string;
   dateTo?: string;
 }
+
+export interface CreateProductDto
+  extends Pick<Product, "name" | "description" | "price"> {}
+
+export interface UpdateProductDto
+  extends Pick<Product, "description" | "price"> {}
