@@ -45,7 +45,6 @@ export const useCreateProductMutation = () => {
           className: "size-6 text-red-500",
         }),
       });
-      console.error("Create product error:", err);
     },
   });
 };
@@ -79,7 +78,6 @@ export const useUpdateProductMutation = () => {
           className: "size-6 text-red-500",
         }),
       });
-      console.error("Update product error:", err);
     },
   });
 };
@@ -109,7 +107,6 @@ export const useDeleteProductMutation = () => {
           className: "size-6 text-red-500",
         }),
       });
-      console.error("Delete product error:", err);
     },
   });
 };

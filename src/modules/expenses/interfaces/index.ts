@@ -32,3 +32,4 @@ export interface CreateExpenseDto
 
 export interface UpdateExpenseDto
   extends Pick<Expense, "description" | "amount" | "is_canceled"> {}
+

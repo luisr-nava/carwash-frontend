@@ -1,7 +1,6 @@
 import type { StateCreator } from "zustand";
 import type { ProductsEntity } from "../types/product.entity";
 import type { Product } from "../../interfaces";
-type ModalType = "create" | "update";
 
 export const useProductSlice: StateCreator<
   ProductsEntity,

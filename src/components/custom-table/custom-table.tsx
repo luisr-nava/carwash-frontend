@@ -63,7 +63,7 @@ export default function CustomTable<T extends object, CK extends string>({
         {(column) => (
           <TableColumn
             key={column.uid}
-            align={column.uid === ("actions" as CK) ? "center" : "start"}
+            align="center"
             allowsSorting={column.sortable}
           >
             {column.name}

@@ -28,7 +28,7 @@ export const createExpense = async (
 
 export const updateExpense = async (
   id: string,
-  data: UpdateExpenseDto,
+  data: Partial<UpdateExpenseDto>,
 ): Promise<Expense> => {
   const path = `/expenses/${id}`;
   const resp = await api.patch(path, data);
